@@ -772,6 +772,15 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
   #contact .cr-g1,#contact .cr-g2{top:44%;width:22%}
   #contact .cr-g1{left:41.9%}#contact .cr-g2{left:52%}
   #contact .cr-g3{left:47%;top:53%;width:42%;height:8%}
+}/* phones: the lit room holds full screen first; the enquiry then rises up over it */
+@media (max-width:860px){
+  #contact .cr-scene{padding-top:0;min-height:0}
+  #contact .cr-room{inset:auto;position:sticky;top:0;height:100vh;height:100svh;margin:0 calc(-1 * var(--gx));flex:none}
+  /* the room rises straight up over the pinned bedroom, its dark ceiling fading in over it, so there is no blank screen between */
+  #contact{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
+  #contact .cr-room::after{background:linear-gradient(180deg,rgba(18,18,17,0) 62%,rgba(18,18,17,.45) 100%)}
+  #contact .ct{margin-top:130vh;margin-top:130svh}
+  #contact .ct h2,#contact .ct .lead{text-shadow:0 2px 18px rgba(0,0,0,.85)}
 }#approach .bd-copy{position:absolute;left:50%;top:17%;transform:translateX(-50%);width:min(60cqw,92vw);display:flex;flex-direction:column;align-items:center;gap:.8cqw;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.85)}
 #approach .bd-copy .mani{margin:0;max-width:none}
 #approach .bd-h{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6cqw,50px);line-height:1.1;letter-spacing:-.01em}
@@ -2170,13 +2179,16 @@ body.swiss .body{line-height:1.75}
       const words = [head, lead, form, ...cards];
       tl.getTweensOf(words).forEach(tw => tw.kill());   // here the words keep their own fade, apart from the lights
       gsap.set(words, { autoAlpha: 0 });
-      ScrollTrigger.create({ trigger: room, start: 'top 60%', end: 'center 30%', scrub: 1.2, animation: tl.tweenFromTo(0, 12.6, { paused: true, ease: 'none' }) });
+      ScrollTrigger.create({ trigger: '#contact .cr-scene', start: 'top 70%', end: () => 'top+=' + innerHeight * 1.15 + ' top', scrub: 1.2, animation: tl.tweenFromTo(0, 12.6, { paused: true, ease: 'none' }) });
       const rest = gsap.timeline({ paused: true })
         .fromTo(head, { autoAlpha: 0, y: 24, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out' }, 0)
         .fromTo(lead, { autoAlpha: 0, y: 16, filter: 'blur(6px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .9, ease: 'power3.out' }, .35)
         .fromTo(form, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out' }, .6)
         .fromTo(cards, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8, stagger: .12, ease: 'power3.out' }, .9);
       ScrollTrigger.create({ trigger: '#contact .ct', start: 'top 88%', once: true, onEnter: () => rest.play() });
+      // the lit room dims a little as the enquiry slides over it, so the words stay easy to read
+      gsap.fromTo($('.cr-stage', room), { filter: 'brightness(1)' }, { filter: 'brightness(.55)', ease: 'none',
+        scrollTrigger: { trigger: '#contact .ct', start: 'top 95%', end: 'top 35%', scrub: true } });
     }
     // desktop: hovering the dining area once the room is lit lets the light swell a little
     if (fine) {
