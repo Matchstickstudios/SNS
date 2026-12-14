@@ -86,7 +86,7 @@ html.loading,html.loading body{overflow:hidden}
 
 /* ---------- hero: scroll-scrubbed film (Higgsfield clips joined into one continuous shot) ---------- */
 .hero{position:relative;height:860vh}
-.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg);
+.sticky{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:var(--bg);
   --fg:#EDE8DF;--fgm:rgba(237,232,223,.66);--fgl:rgba(237,232,223,.18)}
 .sticky.day{--fg:#141413;--fgm:rgba(20,20,19,.7);--fgl:rgba(20,20,19,.2)}
 #film{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 50%;background:#1E1E1D}
@@ -191,7 +191,7 @@ section.pad{padding:clamp(96px,16vh,180px) var(--gx) clamp(40px,7vh,90px)}
 @property --spot-r{syntax:'<length>';inherits:true;initial-value:0px}
 .approach{padding-top:clamp(96px,16vh,180px);background:var(--bg)}
 .approach .head{margin:0 var(--gx)}
-.ac-stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:#141413;--x:-999px;--y:-999px;--spot-r:0px;transition:--spot-r .5s cubic-bezier(.16,1,.3,1)}
+.ac-stage{position:relative;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#141413;--x:-999px;--y:-999px;--spot-r:0px;transition:--spot-r .5s cubic-bezier(.16,1,.3,1)}
 .ac-stage.lit{--spot-r:clamp(150px,15vw,250px)}
 .ac-l{position:absolute;inset:0;margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);z-index:0}
 .ac-l.on{clip-path:inset(0 0 0 0);z-index:1}
@@ -268,7 +268,7 @@ section.pad{padding:clamp(96px,16vh,180px) var(--gx) clamp(40px,7vh,90px)}
 
 /* work: orbit ring (V12 future) */
 .work{position:relative;background:var(--bg)}
-.ob-pin{position:relative;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto auto;padding:88px var(--gx) 30px;box-sizing:border-box}
+.ob-pin{position:relative;height:100vh;height:100svh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto auto;padding:88px var(--gx) 30px;box-sizing:border-box}
 .ob-rings{position:absolute;left:50%;top:56%;width:min(130vw,1500px);height:auto;transform:translate(-50%,-50%);fill:none;stroke:rgba(227,201,154,.14);stroke-width:1;pointer-events:none;animation:obspin 90s linear infinite}
 @keyframes obspin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .ob-head{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:40px}
@@ -317,7 +317,7 @@ section.pad{padding:clamp(96px,16vh,180px) var(--gx) clamp(40px,7vh,90px)}
 .quotes .by{margin-top:24px}
 
 /* contact + enquiry: the whole section, form included, sits inside one screen */
-.contact{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--gx) 22px;background:var(--bg)}
+.contact{position:relative;min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--gx) 22px;background:var(--bg)}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(32px,6vw,100px);align-items:end}
 .contact .d1{max-width:11ch;font-size:clamp(40px,6vw,96px)}
 .contact .lead{margin-top:22px;max-width:440px}
@@ -614,7 +614,7 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
    same picture, the hero scrolls away over it, and the room stays pinned while the About content reads. */
 #hero.hero{z-index:3}
 #about.about{position:relative;z-index:2;height:820vh;height:820svh;margin-top:-200vh;margin-top:-200svh;padding:0;background:transparent}
-#about .ab-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1E1E1D;transform-origin:50% 55%;will-change:transform}
+#about .ab-pin{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#1E1E1D;transform-origin:50% 55%;will-change:transform}
 #about .rm-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100vh * 1.7747));width:max(100%,calc(100svh * 1.7747));aspect-ratio:1670/941;container-type:inline-size}
 #about .rm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #about .rm-copy{position:absolute;left:25.5%;top:21.5%;width:30%;text-align:left;align-items:flex-start;z-index:2;display:flex;flex-direction:column;gap:1.2cqw;text-shadow:0 1px 18px rgba(0,0,0,.65)}
@@ -688,7 +688,7 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 /* Approach: the kitchen you walk into after the living room. It waits behind the last screen of About,
    the living room fades away over it, and the four steps light up one by one on the cabinet fronts. */
 #approach.kt{position:relative;z-index:1;height:1430vh;height:1430svh;margin-top:-200vh;margin-top:-200svh;padding:0;background:#1E1E1D}
-#approach .kt-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#1E1E1D}
+#approach .kt-pin{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#1E1E1D}
 #approach .kt-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100vh * 1.7728));width:max(100%,calc(100svh * 1.7728));aspect-ratio:1670/942;container-type:inline-size}
 #approach .kt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #approach .kt-wall{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
@@ -739,12 +739,12 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 }
 @media (prefers-reduced-motion:reduce){.cr-l,.cr-g{opacity:1;transition:none}}
 /* the enquiry sits on top of the room: the room is a full-bleed background behind the headline, form and cards */
-#contact .cr-scene{position:relative;z-index:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+#contact .cr-scene{position:relative;z-index:0;min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;
   margin:0 calc(-1 * var(--gx));padding:clamp(90px,14vh,150px) var(--gx) clamp(24px,4vh,48px)}
 /* the lit room holds on screen for two scrolls while the lights come on (desktop; phones scroll normally) */
 @media (min-width:861px) and (min-aspect-ratio:5/4){
   #contact .cr-hold{height:calc(100vh + 350vh);height:calc(100svh + 350svh)}
-  #contact .cr-scene{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
+  #contact .cr-scene{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;min-height:0}
 }
 #contact .cr-room{position:absolute;inset:0;z-index:0;margin:0;aspect-ratio:auto;container-type:size}
 #contact .cr-stage{inset:auto;left:50%;top:46%;width:max(100cqw,217.16cqh);height:auto;aspect-ratio:1848/851;transform:translate(-50%,-50%)}
@@ -780,7 +780,7 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 }/* phones: the lit room holds full screen first; the enquiry then rises up over it */
 @media (max-width:860px){
   #contact .cr-scene{padding-top:0;min-height:0}
-  #contact .cr-room{inset:auto;position:sticky;top:0;height:100vh;height:100svh;margin:0 calc(-1 * var(--gx));flex:none}
+  #contact .cr-room{inset:auto;position:sticky;top:0;height:100vh;height:100svh;height:100dvh;margin:0 calc(-1 * var(--gx));flex:none}
   /* the room rises straight up over the pinned bedroom, its dark ceiling fading in over it, so there is no blank screen between */
   #contact{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh}
   #contact .cr-room::after{background:linear-gradient(180deg,rgba(18,18,17,0) 62%,rgba(18,18,17,.45) 100%)}
