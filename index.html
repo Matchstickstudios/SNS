@@ -355,7 +355,7 @@ section.pad{padding:clamp(96px,16vh,180px) var(--gx) clamp(40px,7vh,90px)}
 .cols .v{font-family:var(--display);font-weight:300;font-size:clamp(17px,1.4vw,22px);letter-spacing:-.01em;overflow-wrap:anywhere}
 .cols a:hover .v{color:var(--brass)}
 @media (max-width:980px){.ct{grid-template-columns:1fr}}
-@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.cols{grid-template-columns:1fr 1fr}.cols a:last-child{grid-column:1/-1}}
 @media (max-width:480px){.enq{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.send{flex-direction:column;align-items:stretch}.btn{justify-content:center}}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px}
 .flogo{height:46px;width:auto;opacity:.9}
@@ -1224,7 +1224,7 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
   .ft-col:nth-child(3),.ft-col:nth-child(4){grid-column:1 / -1}
   .ft-col a{min-height:32px;display:flex;align-items:center}
 }
-@media (min-width:861px){.cols{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr)}}
+@media (min-width:861px){.cols{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr)}}
 /* smooth hand-overs: the dining room's top edge melts into the page, so it rises out of darkness with no seam */
 #contact .cr-room{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 5%,#000 11%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 5%,#000 11%)}
 #approach .kt-pin{transform-origin:50% 40%}
@@ -1513,7 +1513,6 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
   </div>
   <div class="cols">
     <a class="mag" href="tel:+917845238010" data-cur="→"><span class="lbl">Call</span><span class="v">78452 38010</span></a>
-    <a class="mag" href="tel:+918610526963" data-cur="→"><span class="lbl">Call</span><span class="v">86105 26963</span></a>
     <a class="mag" href="https://wa.me/917845238010" data-cur="→"><span class="lbl">WhatsApp</span><span class="v">Message the studio</span></a>
     <a class="mag" href="mailto:snsarchitect2021@gmail.com" data-cur="→"><span class="lbl">Email</span><span class="v">snsarchitect2021@gmail.com</span></a>
   </div>
@@ -1523,7 +1522,7 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
     <div class="ft-top"><img loading="lazy" decoding="async" class="ft-logo" src="assets/img/49b2a69dc5.png" alt="SNS Architect &amp; Construction"><p class="ft-say">Independent homes, from the first sketch to the day the keys change hands</p></div>
     <div class="ft-grid">
       <div class="ft-col"><span class="ft-k">Navigate</span><a href="#about">About</a><a href="#approach">Approach</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div>
-      <div class="ft-col"><span class="ft-k">Call</span><a href="tel:+917845238010">78452 38010</a><a href="tel:+918610526963">86105 26963</a></div>
+      <div class="ft-col"><span class="ft-k">Call</span><a href="tel:+917845238010">78452 38010</a></div>
       <div class="ft-col"><span class="ft-k">Write</span><a href="https://wa.me/917845238010">WhatsApp</a><a href="mailto:snsarchitect2021@gmail.com">snsarchitect2021@gmail.com</a></div>
       <div class="ft-col"><span class="ft-k">Registered</span><span>Council of Architecture</span><span>CA/2019/112503</span><span>SN Surya Prakash, B.Arch</span></div>
     </div>
