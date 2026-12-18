@@ -86,7 +86,7 @@ html.loading,html.loading body{overflow:hidden}
 @media (max-width:860px){.top nav{display:none}.top{grid-template-columns:auto 1fr;gap:12px}.top .link{justify-self:end}.logo span{display:none}}
 
 /* ---------- hero: scroll-scrubbed film (Higgsfield clips joined into one continuous shot) ---------- */
-.hero{position:relative;height:860vh}
+.hero{position:relative;height:760vh}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:var(--bg);
   --fg:#EDE8DF;--fgm:rgba(237,232,223,.66);--fgl:rgba(237,232,223,.18)}
 .sticky.day{--fg:#141413;--fgm:rgba(20,20,19,.7);--fgl:rgba(20,20,19,.2)}
@@ -688,7 +688,7 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 }
 /* Approach: the kitchen you walk into after the living room. It waits behind the last screen of About,
    the living room fades away over it, and the four steps light up one by one on the cabinet fronts. */
-#approach.kt{position:relative;z-index:1;height:1430vh;height:1430svh;margin-top:-200vh;margin-top:-200svh;padding:0;background:#1E1E1D}
+#approach.kt{position:relative;z-index:1;height:1250vh;height:1250svh;margin-top:-200vh;margin-top:-200svh;padding:0;background:#1E1E1D}
 #approach .kt-pin{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden;background:#1E1E1D}
 #approach .kt-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,calc(100vh * 1.7728));width:max(100%,calc(100svh * 1.7728));aspect-ratio:1670/942;container-type:inline-size}
 #approach .kt-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -747,6 +747,10 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
   #contact .cr-hold{height:calc(100vh + 350vh);height:calc(100svh + 350svh)}
   #contact .cr-scene{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;min-height:0}
 }
+/* bedroom -> dining room: the dark dining room is already in place behind the bedroom and fades in as the bedroom's lights go down */
+@media (min-width:861px) and (min-aspect-ratio:5/4) and (prefers-reduced-motion:no-preference){
+  #contact{position:relative;z-index:2;margin-top:-175vh;margin-top:-175svh}
+}
 #contact .cr-room{position:absolute;inset:0;z-index:0;margin:0;aspect-ratio:auto;container-type:size}
 #contact .cr-stage{inset:auto;left:50%;top:46%;width:max(100cqw,217.16cqh);height:auto;aspect-ratio:1848/851;transform:translate(-50%,-50%)}
 /* a soft shade under the text so it reads cleanly over the lit room; the bottom melts into the footer */
@@ -766,7 +770,8 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 /* phones: the same lights come on one by one, using portrait photos of the room (dark, pendants + cove, shelf strip on) */
 @media (max-width:860px){
   #contact .cr-stage{width:max(100cqw,75cqh);aspect-ratio:1086/1448;transform:translate(-50%,-50%)}
-  #contact .cr-base{background-image:var(--m0)}
+  /* the phone photo of the dark room still has its lamps glowing; dim and grey it so the room starts unlit, as on desktop */
+  #contact .cr-base{background-image:var(--m0);filter:brightness(.36) saturate(.25)}
   #contact .cr-p1,#contact .cr-p2,#contact .cr-table,#contact .cr-cove,#contact .cr-floor{background-image:var(--m1)}
   #contact .cr-led,#contact .cr-amb{background-image:var(--m2)}
   #contact .cr-p1{-webkit-mask-image:radial-gradient(ellipse 12% 9% at 41.9% 49%,#000 0%,rgba(0,0,0,.65) 45%,transparent 100%);mask-image:radial-gradient(ellipse 12% 9% at 41.9% 49%,#000 0%,rgba(0,0,0,.65) 45%,transparent 100%)}
@@ -787,7 +792,13 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
   #contact .cr-room::after{background:linear-gradient(180deg,rgba(18,18,17,0) 62%,rgba(18,18,17,.45) 100%)}
   #contact .ct{margin-top:130vh;margin-top:130svh}
   #contact .ct h2,#contact .ct .lead{text-shadow:0 2px 18px rgba(0,0,0,.85)}
-}#approach .bd-copy{position:absolute;left:50%;top:17%;transform:translateX(-50%);width:min(60cqw,92vw);display:flex;flex-direction:column;align-items:center;gap:.8cqw;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.85)}
+}
+/* phones, same as desktop: the room fades in over the bedroom and holds full screen while every light comes on; then the enquiry rises over it */
+@media (max-width:860px) and (prefers-reduced-motion:no-preference){
+  #contact{margin-top:-175vh;margin-top:-175svh}
+  #contact .ct{margin-top:300vh;margin-top:300svh}
+}
+#approach .bd-copy{position:absolute;left:50%;top:17%;transform:translateX(-50%);width:min(60cqw,92vw);display:flex;flex-direction:column;align-items:center;gap:.8cqw;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.85)}
 #approach .bd-copy .mani{margin:0;max-width:none}
 #approach .bd-h{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6cqw,50px);line-height:1.1;letter-spacing:-.01em}
 #approach .bd-p{font-size:clamp(13px,1.1cqw,20px);line-height:1.5;max-width:44em;text-wrap:balance}
@@ -929,7 +940,7 @@ body.swiss .marq b{border-radius:0;transform:none;width:10px;height:10px;backgro
 #approach .bd-c p{margin:9px 0 0;font-family:var(--text);font-size:clamp(12px,.85cqw,14px);line-height:1.55;color:rgba(237,232,223,.8)}
 #approach .bd-sign{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);width:92vw;margin:0;text-align:center;font-family:var(--text);font-size:clamp(9px,.6cqw,11px);letter-spacing:.24em;text-transform:uppercase;color:rgba(237,232,223,.5)}
 #approach .kt-onwall{position:absolute;inset:0;z-index:2}
-#approach .pj-anchor{position:absolute;left:0;top:1030vh;top:1030svh;width:1px;height:300vh;height:300svh;pointer-events:none;visibility:hidden}
+#approach .pj-anchor{position:absolute;left:0;top:750vh;top:750svh;width:1px;height:400vh;height:400svh;pointer-events:none;visibility:hidden}
 #approach .kt-glow{position:absolute;left:28%;right:13%;top:44.6%;height:3%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 100% at 50% 0%,rgba(255,190,110,.6),rgba(255,190,110,0) 75%);mix-blend-mode:screen;filter:blur(4px)}
 #approach{--cw:min(62vw,112vh);--ch:min(34.875vw,63vh);--pad:clamp(10px,1vw,16px)}
 #approach .kt-head{position:absolute;z-index:6;left:calc(50% - var(--cw) / 2);bottom:calc(48% + var(--ch) / 2 + 18px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-shadow:0 2px 18px rgba(0,0,0,.8);pointer-events:none}
@@ -1998,12 +2009,14 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
     // marker under the nav link of the section in view
     const nav = $('.top nav'); const mark = document.createElement('span'); mark.className = 'navmark'; nav.appendChild(mark);
     const links = $$('.top nav a');
+    // where the dining room fades in over the bedroom (desktop and phones), Contact begins once that fade is under way
+    const crossIn = () => !reduce && matchMedia('(min-width: 861px) and (min-aspect-ratio: 5/4), (max-width: 860px)').matches;
     const setMark = a => { links.forEach(l => l.classList.toggle('cur', l === a));
       if (!a) { mark.style.opacity = 0; return; }
       mark.style.opacity = 1; mark.style.width = a.offsetWidth + 'px'; mark.style.transform = `translateX(${a.offsetLeft}px)`; };
     links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (!s) return;
       // About and Approach overlap (the wall slides in over the pinned room), so hand over midway through that slide
-      const hand = s.id === 'about' ? { end: () => 'top+=' + innerHeight * 6.8 + ' top' } : s.id === 'approach' ? { start: () => 'top+=' + innerHeight * .6 + ' top', end: () => 'top+=' + innerHeight * 10.3 + ' top' } : s.id === 'projects' ? { start: 'top 60%', end: 'bottom 60%' } : {};
+      const hand = s.id === 'about' ? { end: () => 'top+=' + innerHeight * 6.8 + ' top' } : s.id === 'approach' ? { start: () => 'top+=' + innerHeight * .6 + ' top', end: () => 'top+=' + innerHeight * 7.5 + ' top' } : s.id === 'projects' ? { start: 'top 60%', end: 'bottom 60%' } : s.id === 'contact' && crossIn() ? { start: () => 'top+=' + innerHeight * .4 + ' top' } : {};
       ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', ...hand, onToggle: st => st.isActive ? setMark(a) : (links.some(l => l.classList.contains('cur') && l !== a) || setMark(null)) }); });
 
     // manifesto: each word lights as the paragraph scrolls through the middle of the screen
@@ -2225,7 +2238,7 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
       ws.push(...$$('.mw', p)); });
     $$('#about .rm-a, #about .rm-b, #bed .bd-copy').forEach(b => $$('.mw', b).forEach((w, i) => w.style.setProperty('--i', i)));
     if (reduce) ws.forEach(w => w.classList.add('lit'));
-    else ScrollTrigger.create({ trigger: '#approach', start: () => 'top+=' + innerHeight * 10.2 + ' top', end: () => 'top+=' + innerHeight * 11.4 + ' top', scrub: true,
+    else ScrollTrigger.create({ trigger: '#approach', start: () => 'top+=' + innerHeight * 7.4 + ' top', end: () => 'top+=' + innerHeight * 8.6 + ' top', scrub: true,
       onUpdate: s => { const on = s.progress > 0; ws.forEach(w => w.classList.toggle('lit', on)); } });
   })();
 
@@ -2261,16 +2274,23 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
       .fromTo(cards, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8, stagger: .12, ease: 'power3.out' }, 13.5)
       .to({}, { duration: .4 });
     // the lights follow the scroll everywhere, with gentle smoothing so a fast flick still shows each light coming on
-    if (matchMedia('(min-width: 861px) and (min-aspect-ratio: 5/4)').matches)
-      // desktop: the room holds on screen for about 3.5 scrolls while the lights come on
-      ScrollTrigger.create({ trigger: '#contact .cr-hold', start: 'top top', end: 'bottom bottom', scrub: 1.6, animation: tl });
+    const wide = matchMedia('(min-width: 861px) and (min-aspect-ratio: 5/4)').matches, phone = matchMedia('(max-width: 860px)').matches;
+    // desktop and phones: the dark room fades in, in place, while the bedroom's lights go down behind it
+    if (wide || phone) gsap.fromTo('#contact', { autoAlpha: 0 }, { autoAlpha: 1, ease: 'sine.inOut',
+      scrollTrigger: { trigger: '#contact', start: 'top top', end: () => '+=' + innerHeight * .75, scrub: 1.2 } });
+    if (wide)
+      // desktop: the room holds on screen for about 3 scrolls while the lights come on
+      ScrollTrigger.create({ trigger: '#contact .cr-hold', start: () => 'top+=' + innerHeight * .45 + ' top', end: 'bottom bottom', scrub: 1.6, animation: tl });
     else
       // phones and tablets: lights follow the room as it rises up the screen; the enquiry follows below it
     { // phones and tablets: the lights play while the room crosses the screen; the enquiry fades in as it comes up below
       const words = [head, lead, form, ...cards];
       tl.getTweensOf(words).forEach(tw => tw.kill());   // here the words keep their own fade, apart from the lights
       gsap.set(words, { autoAlpha: 0 });
-      ScrollTrigger.create({ trigger: '#contact .cr-scene', start: 'top 70%', end: () => 'top+=' + innerHeight * 1.15 + ' top', scrub: 1.2, animation: tl.tweenFromTo(0, 12.6, { paused: true, ease: 'none' }) });
+      // phones: the room is held full screen and the lights come on at the same pace as on desktop; tablets: as the room crosses the screen
+      ScrollTrigger.create(phone
+        ? { trigger: '#contact', start: () => 'top+=' + innerHeight * .45 + ' top', end: () => 'top+=' + innerHeight * 3 + ' top', scrub: 1.6, animation: tl.tweenFromTo(0, 12.6, { paused: true, ease: 'none' }) }
+        : { trigger: '#contact .cr-scene', start: 'top 70%', end: () => 'top+=' + innerHeight * 1.15 + ' top', scrub: 1.2, animation: tl.tweenFromTo(0, 12.6, { paused: true, ease: 'none' }) });
       const rest = gsap.timeline({ paused: true })
         .fromTo(head, { autoAlpha: 0, y: 24, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out' }, 0)
         .fromTo(lead, { autoAlpha: 0, y: 16, filter: 'blur(6px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .9, ease: 'power3.out' }, .35)
@@ -2350,7 +2370,7 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
     sheets.forEach((s, k) => k && gsap.set(s, { autoAlpha: 0 }));
     const tl = gsap.timeline({ defaults: { ease: 'none' },
       onUpdate: () => setCur(clamp(Math.floor(tl.time()), 0, N - 1)),
-      scrollTrigger: { trigger: '#approach', start: () => 'top+=' + innerHeight * 1.3 + ' top', end: () => 'top+=' + innerHeight * 9.3 + ' top', scrub: 1,
+      scrollTrigger: { trigger: '#approach', start: () => 'top+=' + innerHeight * 1.3 + ' top', end: () => 'top+=' + innerHeight * 6.5 + ' top', scrub: 1,
         onToggle: s => { live = s.isActive; if (live && cur >= 0) nudge(cur); } } });
     for (let k = 1; k < N; k++)
       tl.fromTo(sheets[k], { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: .14, ease: 'sine.inOut' }, k - .07);
@@ -2380,14 +2400,14 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
       gsap.fromTo('#approach .ds', { autoAlpha: 0 }, { autoAlpha: 1, ease: 'sine.out',
         scrollTrigger: { trigger: root, start: at(root, 1.1), end: at(root, 1.35), scrub: .8 } });
       // 2) once the four sheets are done: the wall and its card dissolve into the bedroom, which settles into place
-      gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: root, start: at(root, 9.5), end: at(root, 10.3), scrub: 1 } })
+      gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: root, start: at(root, 6.7), end: at(root, 7.5), scrub: 1 } })
         .fromTo('#approach .kt-onwall', { autoAlpha: 1 }, { autoAlpha: 0, duration: .5, immediateRender: false }, 0)
         .fromTo('#approach .kt-bed, #approach .kt-bedfront', { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, duration: 1 }, 0)
         .to('#approach .kt-bed, #approach .kt-bedfront', { scale: 1, duration: 1.4, ease: 'power2.out' }, 0)
         .fromTo('#approach .kt-wall', { autoAlpha: 1 }, { autoAlpha: 0, duration: .05, immediateRender: false }, 1);
       // 3) bedroom -> contact: as you leave, the bedroom's lights go down and the room drifts back a touch, so the
       //    dark dining room rising from below picks up from darkness with no hard edge between the two rooms
-      gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: root, start: at(root, 12.55), end: 'bottom bottom', scrub: 1.2 } })
+      gsap.timeline({ defaults: { ease: 'sine.inOut' }, scrollTrigger: { trigger: root, start: at(root, 10.75), end: 'bottom bottom', scrub: 1.2 } })
         .fromTo('#approach .kt-pin', { autoAlpha: 1 }, { autoAlpha: 0, duration: 1, immediateRender: false }, 0)
         .fromTo('#approach .kt-pin', { scale: 1 }, { scale: .96, duration: 1, immediateRender: false }, 0);
     })();
