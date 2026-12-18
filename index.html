@@ -1821,8 +1821,17 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
   })();
 
   /* ---------- anchors: Lenis smooth scroll ---------- */
+  // Enquire / Contact lands where the enquiry is already on screen, not on the empty room above it:
+  // desktop holds the room while the lights come on and shows the words at the end of that hold, so go to its end;
+  // phones and tablets scroll the room past, so bring the headline up just under the header
+  const contactY = () => {
+    const hold = $('#contact .cr-hold'), ct = $('#contact .ct'), top = $('.top');
+    if (matchMedia('(min-width: 861px) and (min-aspect-ratio: 5/4)').matches && hold)
+      return hold.getBoundingClientRect().top + scrollY + hold.offsetHeight - innerHeight;
+    return ct.getBoundingClientRect().top + scrollY - (top ? top.offsetHeight : 0) - 12;
+  };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href'), t = id.length > 1 ? $(id) : null, y = t ? t.getBoundingClientRect().top + scrollY + (t.id === 'about' && !reduce ? innerHeight * 2 : t.id === 'approach' && !reduce ? innerHeight * 1.5 : 0) : 0;
+    const id = a.getAttribute('href'), t = id.length > 1 ? $(id) : null, y = t ? (t.id === 'contact' ? contactY() : t.getBoundingClientRect().top + scrollY + (t.id === 'about' && !reduce ? innerHeight * 2 : t.id === 'approach' && !reduce ? innerHeight * 1.5 : 0)) : 0;
     e.preventDefault(); lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
