@@ -1613,7 +1613,24 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
     const r = await fetch(u); if (!r.ok) throw new Error(r.status);
     const len = +r.headers.get('content-length') || len0, rd = r.body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; onProg && onProg(got / len); }
-    return URL.createObjectURL(new Blob(parts, { type: 'video/mp4' }));
+    const blob = new Blob(parts, { type: 'video/mp4' });
+    saveFilm(u, len0, blob);
+    return URL.createObjectURL(blob);
+  }
+  // films are kept in the browser's own storage (Cache Storage), so a repeat visit plays them from the device with no download.
+  // The key carries the file size, so a re-encoded film replaces the old copy instead of showing it
+  const FILM_STORE = 'sns-film';
+  const filmKey = (u, b) => new URL(u, location.href).href.split('?')[0] + '?v=' + b;
+  const keepKeys = () => new Set([filmKey(url, bytes)].concat(MAN.starter ? [filmKey(MAN.starter, MAN.bytes.starter)] : []));
+  async function savedFilm(u, b) {
+    try { const r = await (await caches.open(FILM_STORE)).match(filmKey(u, b)); return r ? URL.createObjectURL(await r.blob()) : null; } catch (e) { return null; }
+  }
+  async function saveFilm(u, b, blob) {
+    try {
+      const c = await caches.open(FILM_STORE), keep = keepKeys();
+      await c.put(filmKey(u, b), new Response(blob, { headers: { 'content-type': 'video/mp4' } }));
+      for (const k of await c.keys()) if (!keep.has(k.url)) c.delete(k);   // drop films this page no longer uses
+    } catch (e) {}
   }
   // decoded and parked on frame t; play/pause primes iOS / Safari so scrubbing is allowed
   async function prime(v, t) {
@@ -1624,18 +1641,22 @@ body:has(.wa-fab.off) .totop{bottom:calc(var(--b) + 5px)}
   // the curtain waits only for a small 480p starter film (about 2 MB); the sharp film then downloads behind the page
   // and takes its place on the exact frame being shown, so scrubbing works from the first second and simply sharpens
   async function loadFilm() {
-    const first = MAN.starter || url, firstBytes = MAN.starter ? MAN.bytes.starter : bytes;
-    try { vid.src = await fetchFilm(first, firstBytes, k => progress(Math.min(.94, k * .94))); } catch (e) { vid.src = first; }
+    const sharp = await savedFilm(url, bytes);       // been here before: the sharp film is already on this device
+    if (sharp) { vid.src = sharp; progress(.94); }
+    else {
+      const first = MAN.starter || url, firstBytes = MAN.starter ? MAN.bytes.starter : bytes;
+      try { vid.src = (await savedFilm(first, firstBytes)) || await fetchFilm(first, firstBytes, k => progress(Math.min(.94, k * .94))); } catch (e) { vid.src = first; }
+    }
     await prime(vid, 0);
     filmReady = true; progress(1);
-    setTimeout(release, Math.max(0, 1400 - (performance.now() - t0)));   // never flash the curtain
-    if (MAN.starter && !(conn && conn.saveData)) upgradeFilm();
+    setTimeout(release, Math.max(0, (sharp ? 600 : 1400) - (performance.now() - t0)));   // never flash the curtain
+    if (!sharp && MAN.starter && !(conn && conn.saveData)) upgradeFilm();
   }
   async function upgradeFilm() {
     try {
       const hi = vid.cloneNode(false);
       hi.removeAttribute('poster'); hi.removeAttribute('src'); hi.muted = true;
-      hi.src = await fetchFilm(url, bytes);
+      hi.src = (await savedFilm(url, bytes)) || await fetchFilm(url, bytes);
       await prime(hi, vid.currentTime);
       if (Math.abs(hi.currentTime - vid.currentTime) > .04) await prime(hi, vid.currentTime);   // catch up with scrolling done meanwhile
       hi.style.cssText = vid.style.cssText;
